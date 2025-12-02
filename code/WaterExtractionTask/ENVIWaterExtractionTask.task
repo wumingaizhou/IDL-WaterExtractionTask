@@ -1,0 +1,80 @@
+{
+  "name":"WaterExtraction",
+  "baseClass":"ENVITaskFromProcedure",
+  "routine":"ENVIWaterExtractionTask",
+  "displayName":"Water Extraction",
+  "version":"5.3",
+  "description":"This task performs water extraction via NDWI.",
+  "parameters": [
+    {
+      "name": "INPUT_RASTER",
+      "displayName":"Input Raster",
+      "dataType":"ENVIRaster",
+      "direction":"input",
+      "parameterType":"required",
+      "description":"Specify the input raster."
+    },
+    
+    {
+      "name": "thresholdValue",
+      "displayName":"Threshold Value",
+      "dataType":"double",
+      "direction":"input",
+      "parameterType":"required",
+      "description":"Specify the threshold value.",
+      "defaultValue":0.01
+    },
+    {
+      "name": "smoothSize",
+      "displayName":"Smooth Size",
+      "dataType":"uint",
+      "direction":"input",
+      "parameterType":"required",
+      "description":"Specify the smooth size (must be an odd integer greater than or equal to 3).",
+      "defaultValue":5,
+      "minimum":3,
+      "step":2
+    },
+    {
+      "name": "minArea",
+      "displayName":"Minimum Area (km2)",
+      "dataType":"double",
+      "direction":"input",
+      "parameterType":"required",
+      "description":"Specify the minimum area (km2).",
+      "defaultValue":0.05
+    },
+		{
+		  "name": "OUTPUT_RASTER_URI",
+		  "displayName":"Output Raster URI",
+      "dataType":"string",
+      "direction":"input",
+      "parameterType":"required",
+      "description":"Specify the output raster URI."
+		},
+		{
+		  "name": "OUTPUT_VECTOR_URI",
+		  "displayName":"Output Vector URI",
+      "dataType":"string",
+      "direction":"input",
+      "parameterType":"optional",
+      "description":"Specify the output vector URI."
+		},
+		{
+		  "name": "OUTPUT_RASTER",
+		  "displayName":"Output Raster",
+      "dataType":"ENVIRaster",
+      "direction":"output",
+      "parameterType":"required",
+      "description":"This is a reference to the output raster of filetype ENVI."
+		},
+		{
+		  "name": "OUTPUT_VECTOR",
+		  "displayName":"Output Vector",
+      "dataType":"ENVIVector",
+      "direction":"output",
+      "parameterType":"required",
+      "description":"This is a reference to the output vector."
+		}
+  ]
+}
